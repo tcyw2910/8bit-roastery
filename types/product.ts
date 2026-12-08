@@ -1,32 +1,69 @@
+export type ProductCategory = 'drink' | 'pastry' | 'gear';
+
 export type RoastLevel = 'Light' | 'Medium' | 'Dark';
 
-export type GrindSize = 'Coarse' | 'Medium' | 'Fine';
+export type BrewTemp = 'Hot' | 'Cold';
 
-export type BagSize = '250g' | '500g' | '1kg';
+export type MilkOption = 'Whole Milk' | 'Skim Milk' | 'Almond Milk' | 'Oat Milk' | 'Soy Milk' | 'No Milk';
 
-export interface CoffeeStats {
+export type CupSize = 'Potion (8oz)' | 'Tall Mug (12oz)' | 'Goblin Jug (16oz)' | 'Witch Cauldron (20oz)';
+
+export interface ProductStats {
     caffeine: number;
     acidity: number;
     sweetness: number;
 }
-
-export interface CoffeeProduct {
+// SHared fields every item in the shop has
+interface BaseProduct {
     id: string;
     slug: string;
     name: string;
-    roastLevel: RoastLevel;
     origin: string;
     price: number;
-    flavorNotes: string[];
-    stats: CoffeeStats;
     description: string;
     spriteImage: string;
 }
 
-export interface CartItem {
-    product: CoffeeProduct;
+interface ConsumableProduct extends BaseProduct {
+    flavorNotes: string[];
+    stats: ProductStats;
+}
+
+export interface DrinkProduct extends ConsumableProduct {
+    category: 'drink';
+    roastLevel?: RoastLevel; // Optional since drinks like matcha aren't roasted
+}
+
+export interface PastryProduct extends ConsumableProduct {
+    category: 'pastry'
+}
+
+export interface GearProduct extends BaseProduct {
+    category: 'gear',
+    material: string;
+}
+
+export type StoreProduct = DrinkProduct | PastryProduct | GearProduct;
+
+interface BaseCartItem {
     quantity: number;
-    grindSize: GrindSize;
-    bagSize: BagSize;
     unitPrice: number;
 }
+
+export interface DrinkCartItem extends BaseCartItem {
+    product: DrinkProduct;
+    brewTemp: BrewTemp;
+    milkOption: MilkOption;
+    cupSize: CupSize;
+}
+
+export interface PastryCartItem extends BaseCartItem {
+    product: PastryProduct;
+    warmedUp: boolean;
+}
+
+export interface GearCartItem extends BaseCartItem {
+    product: GearProduct;
+}
+
+export type CartItem = DrinkCartItem | PastryCartItem | GearCartItem;
