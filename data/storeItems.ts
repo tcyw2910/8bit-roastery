@@ -1,6 +1,6 @@
 import { StoreProduct } from '@/types/product';
 
-export const COFFEES: StoreProduct[] = [
+export const DRINKS: StoreProduct[] = [
     {
         id: 'drink-01',
         category: 'drink',
@@ -446,7 +446,7 @@ export const GEAR: StoreProduct[] = [
 ];
 
 export const ALL_PRODUCTS: StoreProduct[] = [
-    ...COFFEES,
+    ...DRINKS,
     ...PASTRIES,
     ...GEAR,
 ];
