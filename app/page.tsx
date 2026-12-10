@@ -1,6 +1,8 @@
 
 import { ProductCard } from "@/components/store/ProductCard";
 import { ALL_PRODUCTS } from "@/data/storeItems";
+import { Suspense } from "react";
+import { FilterBar } from "@/components/store/FilterBar";
 
 export default function Home() {
   return (
@@ -9,6 +11,11 @@ export default function Home() {
         <div className="pixel-box p-6">
           <h1 className="font-heading">8-Bit Roastery</h1>
         </div>
+
+        <Suspense
+          fallback={<div className="h-24 w-full pixel-box" />}>
+          <FilterBar />
+        </Suspense>
 
         <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {ALL_PRODUCTS.map((product) => (
