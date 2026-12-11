@@ -76,8 +76,6 @@ export function ProductCard({ product, onInspect }: ProductCardProps) {
                     />
                 </div>
                 
-                
-                
                 {/* Flavour Notes/ Material */}
                 {product.category !== 'gear' ? (
                     <div className="mt-auto flex flex-col gap-3">
