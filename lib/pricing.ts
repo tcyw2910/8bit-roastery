@@ -20,7 +20,7 @@ export const MILK_SURCHARGES: Record<MilkOption, number> = {
     'Soy Milk': 0.4
 }
 
-// Pricing calculation function
+// Pricing calculation helper function
 export function calculateUnitPrice(
     product: StoreProduct,
     options?: {
