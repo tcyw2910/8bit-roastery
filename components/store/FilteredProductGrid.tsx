@@ -1,5 +1,5 @@
 import { ALL_PRODUCTS } from "@/data/storeItems";
-import { ProductCard } from "./ProductCard";
+import { ProductGridClient } from "./ProductGridClient";
 
 export type SearchParamsPromise = Promise<{
     category?: string;
@@ -73,11 +73,7 @@ export async function FilteredProductGrid({
                 </p>
             </div>
             ) : (
-            <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                {sortedProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-                ))}
-            </div>
+            <ProductGridClient products={sortedProducts}/>
             )}
         </>
     )
