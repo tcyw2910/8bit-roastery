@@ -5,6 +5,7 @@ import { ItemInspectModal } from "./ItemInspectModal";
 import { ProductCard } from "./ProductCard";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { ALL_PRODUCTS } from "@/data/storeItems";
+import { useCartStore } from "@/store/useCartStore";
 
 interface ProductGridClientProps {
     products: StoreProduct[]
@@ -17,6 +18,9 @@ export function ProductGridClient({ products }: ProductGridClientProps) {
 
     // Read the active item slug from the URL 
     const activeItemSlug = searchParams.get("item");
+
+    const addItem = useCartStore((state) => state.addItem);
+    const openCart = useCartStore((state) => state.openCart);
 
     // Find matching product in ALL_PRODUCTS
     const selectedProduct = activeItemSlug
@@ -39,7 +43,8 @@ export function ProductGridClient({ products }: ProductGridClientProps) {
     }
 
     function handleAddToCart(item: CartItem) {
-        console.log("Added to RPG Inventory:", item);
+        addItem(item);
+        openCart();
     }
     return (
         <>
