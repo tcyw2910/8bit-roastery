@@ -185,8 +185,8 @@ export function CartDrawer() {
                 {items.length > 0 && (
                     <div className="mt-2 border-t-2 border-current/20 pt-4">
                         {totalConsumables > 0 && (
-                            <div>
-                                <span className="text-xs uppercase opacity-70">
+                            <div className="mb-4 flex flex-col gap-2 border-2 border-current/15 bg-zinc-100/60 p-3 dark:bg-zinc-800/40">
+                                <span className="text-sm uppercase opacity-70">
                                     Active Party Buffs (Avg):
                                 </span>
                                 <StatBar label="Caffeine" value={avgCaffeine} barColor="bg-amber-500" />
@@ -194,7 +194,7 @@ export function CartDrawer() {
                                 <StatBar label="Sweetness" value={avgSweetness} barColor="bg-pink-500" />
                             </div>
                         )}
-                        <div>
+                        <div className="my-4 flex items-center justify-between text-xl font-bold">
                             <span>Subtotal:</span>
                             <span>£{subTotal.toFixed(2)}</span>
                         </div>
@@ -202,7 +202,7 @@ export function CartDrawer() {
                         <Link 
                             href="/checkout"
                             onClick={closeCart}
-                            className="font-heading"
+                            className="font-heading block w-full border-2 border-current px-2 py-3 bg-amber-500 text-center uppercase text-zinc-950 transition-colors hover:bg-amber-400"
                         >
                             Proceed to Checkout →
                         </Link>
